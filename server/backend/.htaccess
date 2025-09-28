@@ -1,0 +1,38 @@
+RewriteEngine On
+
+# Handle API routes
+RewriteRule ^api/products/create$ api/products/create.php [L,QSA]
+
+# Handle CORS preflight requests
+RewriteCond %{REQUEST_METHOD} OPTIONS
+RewriteRule ^(.*)$ $1 [R=200,L]
+
+# Allow access to uploads folder
+RewriteRule ^uploads/ - [L]
+
+# Security: Prevent direct access to PHP files
+RewriteRule ^config/ - [F]
+RewriteRule ^models/ - [F]
+RewriteRule ^controllers/ - [F]
+
+# Set upload limits
+php_value upload_max_filesize 10M
+php_value post_max_size 10M
+php_value max_file_uploads 20
+
+
+# Featured products routes
+RewriteRule ^api/featured/get$ api/featured/get.php [L,QSA]
+RewriteRule ^api/featured/add$ api/featured/add.php [L,QSA]
+RewriteRule ^api/featured/remove$ api/featured/remove.php [L,QSA]
+RewriteRule ^api/featured/update-order$ api/featured/update-order.php [L,QSA]
+
+RewriteRule ^api/products/update$ api/products/edit.php [L,QSA]
+
+# Featured products routes
+RewriteRule ^api/featured/get$ api/featured/get.php [L,QSA]
+RewriteRule ^api/featured/add$ api/featured/add.php [L,QSA]
+RewriteRule ^api/featured/remove$ api/featured/remove.php [L,QSA]
+RewriteRule ^api/featured/update-order$ api/featured/update-order.php [L,QSA]
+
+
